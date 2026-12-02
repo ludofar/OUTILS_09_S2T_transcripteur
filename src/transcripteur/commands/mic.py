@@ -9,8 +9,26 @@ from pathlib import Path
 from typing import Annotated, Optional
 
 import numpy as np
-import torch
 import typer
+
+try:  # torch peut etre bloque ; la detection cuda retombe sur ctranslate2
+    import torch
+except Exception:  # pragma: no cover
+    torch = None
+
+
+def _cuda_available() -> bool:
+    if torch is not None:
+        try:
+            return bool(torch.cuda.is_available())
+        except Exception:
+            pass
+    try:
+        import ctranslate2
+
+        return ctranslate2.get_cuda_device_count() > 0
+    except Exception:
+        return False
 
 from rich.console import Console
 
@@ -59,7 +77,7 @@ def mic(
 
     # Device automatique ou explicite
     if device == "auto":
-        config.whisper.device = "cuda" if torch.cuda.is_available() else "cpu"
+        config.whisper.device = "cuda" if _cuda_available() else "cpu"
     else:
         config.whisper.device = device
 

@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "root": "C:/BOULOT/TRAVAIL avec windsurf/OUTILS_09_S2T_transcripteur",
+  "policy": "OUTILS_09_S2T_transcripteur est le moteur central speech-to-text. Les modeles upstream restent dans le cache Hugging Face; les conversions locales vivent dans models/ct2/ du projet.",
+  "models": [
+    {
+      "id": "whisper-medium-darija-combined-int8",
+      "engine": "faster-whisper",
+      "format": "ct2-int8",
+      "path": "C:/BOULOT/TRAVAIL avec windsurf/OUTILS_09_S2T_transcripteur/models/ct2/whisper-medium-darija-combined-ct2-int8",
+      "languages": [
+        "ar",
+        "darija",
+        "fr"
+      ],
+      "usage": "darija et code-switching arabe/francais"
+    },
+    {
+      "id": "whisper-large-v3-turbo-darija-int8",
+      "engine": "faster-whisper",
+      "format": "ct2-int8",
+      "path": "C:/BOULOT/TRAVAIL avec windsurf/OUTILS_09_S2T_transcripteur/models/ct2/whisper-large-v3-turbo-darija-ct2-int8",
+      "languages": [
+        "ar",
+        "darija",
+        "fr"
+      ],
+      "usage": "darija/code-switching, plus rapide que medium"
+    },
+    {
+      "id": "large-v3",
+      "engine": "faster-whisper",
+      "format": "hf-cache-ct2",
+      "path": "Systran/faster-whisper-large-v3",
+      "languages": [
+        "multilingual"
+      ],
+      "usage": "reference qualite maximale : francais, arabe soutenu, discours religieux, multilingue",
+      "recommended_for": [
+        "fr",
+        "ar",
+        "multilingual"
+      ]
+    },
+    {
+      "id": "large-v3-turbo",
+      "engine": "faster-whisper",
+      "format": "hf-cache-ct2",
+      "path": "mobiuslabsgmbh/faster-whisper-large-v3-turbo",
+      "languages": [
+        "multilingual"
+      ],
+      "usage": "transcription generale rapide, francais inclus, multilingue",
+      "recommended_for": [
+        "fr",
+        "multilingual"
+      ]
+    },
+    {
+      "id": "parakeet-ultra-gguf",
+      "engine": "sherpa-onnx/gguf",
+      "format": "gguf-q8",
+      "path": "C:/Users/ludof/.cache/huggingface/hub/models--handy-computer--parakeet-ultra-gguf",
+      "languages": [
+        "en"
+      ],
+      "usage": "anglais specialise, tres rapide ; utilise par HyperFrames"
+    },
+    {
+      "id": "nemotron-3.5-asr-streaming-gguf",
+      "engine": "sherpa-onnx/gguf",
+      "format": "gguf-q8",
+      "path": "C:/Users/ludof/.cache/huggingface/hub/models--handy-computer--nemotron-3.5-asr-streaming-0.6b-gguf",
+      "languages": [
+        "en"
+      ],
+      "usage": "anglais streaming ; utilise par HyperFrames"
+    }
+  ],
+  "notes": "large-v3 multilingue = reference qualite toutes langues (fr, ar, en). Anglais specialise deja present : parakeet-ultra (rapide). Pas besoin de modele anglais supplementaire. GPU GTX 1650 utilisable via cuda/int8.",
+  "hardware": {
+    "cpu": "AMD Ryzen 5 3600 (6 coeurs / 12 threads)",
+    "ram_gb": 16,
+    "gpu": "NVIDIA GeForce GTX 1650 (4 Go VRAM)",
+    "cuda_ctranslate2": true,
+    "cuda_torch": false,
+    "note": "torch est CPU-only MAIS faster-whisper/ctranslate2 utilisent le GPU : device=cuda, compute_type=int8 fonctionne (teste le 30/11/2026). large-v3 int8 tient dans 4 Go ; preferer large-v3-turbo ou int8 si saturation VRAM.",
+    "cuda_dlls": "cublas64_12.dll et cublasLt64_12.dll copies dans .venv/Lib/site-packages/ctranslate2/ (pip nvidia-cublas-cu12 + nvidia-cudnn-cu12) — requis pour cuda sous Windows, teste OK le 30/11/2026",
+    "test_gpu": "transcription large-v3 cuda int8 reussie sur extrait arabe 30 s (30/11/2026), presets ar-soutenu et darija valides"
+  }
+}

@@ -6,8 +6,12 @@ import subprocess
 from typing import Annotated
 
 import numpy as np
-import torch
 import typer
+
+try:  # torch peut etre bloque par une strategie de controle d'application ; faster-whisper ne l'utilise pas
+    import torch
+except Exception:  # pragma: no cover
+    torch = None
 
 from rich.console import Console
 
@@ -44,12 +48,21 @@ def doctor(
     else:
         console.print("[red]FFmpeg introuvable dans le PATH.[/red]")
 
-    # Torch
+    # Torch (optionnel) + CUDA reel via ctranslate2 (moteur de faster-whisper)
+    if torch is not None:
+        try:
+            console.print(f"PyTorch : {torch.__version__}")
+            console.print(f"CUDA disponible (torch) : {torch.cuda.is_available()}")
+        except Exception as exc:  # pragma: no cover
+            console.print(f"[yellow]torch importé mais inutilisable : {exc}[/yellow]")
+    else:
+        console.print("[yellow]PyTorch indisponible (bloque ou absent) — non requis pour la transcription.[/yellow]")
     try:
-        console.print(f"PyTorch : {torch.__version__}")
-        console.print(f"CUDA disponible : {torch.cuda.is_available()}")
-    except Exception as exc:  # pragma: no cover - diagnostic uniquement
-        console.print(f"[red]Échec import torch : {exc}[/red]")
+        import ctranslate2
+
+        console.print(f"ctranslate2 : {ctranslate2.__version__}, devices CUDA : {ctranslate2.get_cuda_device_count()}")
+    except Exception as exc:  # pragma: no cover
+        console.print(f"[red]ctranslate2 indisponible : {exc}[/red]")
 
     if skip_whisper:
         console.print("Vérification Whisper ignorée (skip_whisper).")

@@ -37,9 +37,12 @@ class WhisperTranscriber:
         self._model: Any = None
 
     def _compute_type(self) -> str:
+        if self.options.compute_type and self.options.compute_type != "auto":
+            return self.options.compute_type
         if self.options.device == "cpu":
             return "int8"
-        return "float16"
+        # GTX 1650 4 Go : int8 sur cuda aussi (float16 large-v3 ne rentre pas)
+        return "int8"
 
     def load(self) -> None:
         if self._model is None:
@@ -76,6 +79,7 @@ class WhisperTranscriber:
             no_speech_threshold=self.options.no_speech_threshold,
             vad_filter=self.options.vad_filter,
             vad_parameters=vad_params,
+            initial_prompt=self.options.initial_prompt,
         )
 
         segments = [

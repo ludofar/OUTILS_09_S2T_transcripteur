@@ -19,6 +19,8 @@ class WhisperOptions:
     device: str = "cpu"
     language: str = "fr"
     beam_size: int = 5
+    compute_type: str = "auto"
+    initial_prompt: Optional[str] = None
     temperature: float = 0.0
     # --- Fiabilité ---
     best_of: int = 5
@@ -91,6 +93,8 @@ class AppConfig:
                 "device": self.whisper.device,
                 "language": self.whisper.language,
                 "beam_size": self.whisper.beam_size,
+                "compute_type": self.whisper.compute_type,
+                "initial_prompt": self.whisper.initial_prompt,
                 "temperature": self.whisper.temperature,
                 "best_of": self.whisper.best_of,
                 "patience": self.whisper.patience,

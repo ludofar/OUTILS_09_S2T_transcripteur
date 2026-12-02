@@ -1,11 +1,12 @@
 {
   "whisper": {
-    "model_name": "small",
-    "device": "cpu",
+    "model_name": "large-v3",
+    "device": "cuda",
+    "compute_type": "int8",
     "language": "fr",
-    "beam_size": 5,
+    "beam_size": 3,
     "temperature": 0.0,
-    "best_of": 5,
+    "best_of": 3,
     "patience": 1.0,
     "condition_on_previous_text": true,
     "compression_ratio_threshold": 2.4,
@@ -17,7 +18,8 @@
     "vad_speech_pad_ms": 200,
     "denoise": true,
     "normalize": true,
-    "highpass_freq": 80
+    "highpass_freq": 80,
+    "initial_prompt": null
   },
   "export": {
     "export_text": true,
@@ -25,6 +27,25 @@
     "export_srt": true,
     "output_dir": "outputs"
   },
-  "presets": {},
+  "presets": {
+    "fr-qualite": {
+      "whisper": {"model_name": "large-v3", "language": "fr", "device": "cuda", "compute_type": "int8", "beam_size": 3}
+    },
+    "fr-rapide": {
+      "whisper": {"model_name": "large-v3-turbo", "language": "fr", "device": "cuda", "compute_type": "int8", "beam_size": 1}
+    },
+    "en": {
+      "whisper": {"model_name": "large-v3", "language": "en", "device": "cuda", "compute_type": "int8", "beam_size": 3}
+    },
+    "ar-soutenu": {
+      "whisper": {"model_name": "large-v3", "language": "ar", "device": "cuda", "compute_type": "int8", "beam_size": 1, "condition_on_previous_text": false, "initial_prompt": "بسم الله الرحمن الرحيم. الصلاة والسلام على سيدنا محمد. التصوف الطريقة القادرية البوتشيشية سيدي حمزة سيدي منير الذكر الورد اللطيف دلائل الخيرات صحيح البخاري الشفا"}
+    },
+    "darija": {
+      "whisper": {"model_name": "C:/BOULOT/TRAVAIL avec windsurf/OUTILS_09_S2T_transcripteur/models/ct2/whisper-large-v3-turbo-darija-ct2-int8", "language": "ar", "device": "cuda", "compute_type": "int8", "beam_size": 1, "condition_on_previous_text": false}
+    },
+    "darija-medium": {
+      "whisper": {"model_name": "C:/BOULOT/TRAVAIL avec windsurf/OUTILS_09_S2T_transcripteur/models/ct2/whisper-medium-darija-combined-ct2-int8", "language": "ar", "device": "cuda", "compute_type": "int8", "beam_size": 1, "condition_on_previous_text": false}
+    }
+  },
   "default_preset": null
 }

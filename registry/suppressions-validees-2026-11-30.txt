@@ -1,0 +1,9 @@
+C:\BOULOT\TRAVAIL avec windsurf\soufisme ORG\videos Seyid\_models\whisper-large-v3-turbo-darija-merged-hf
+C:\BOULOT\TRAVAIL avec windsurf\soufisme ORG\videos Seyid\_venv-darija-convert
+C:\Users\ludof\.cache\huggingface\hub\models--amineouaki--whisper-medium-darija-combined
+C:\Users\ludof\.cache\huggingface\hub\models--openai--whisper-large-v3-turbo
+C:\Users\ludof\.cache\huggingface\hub\models--Ayoub-Laachir--MaghrebVoice
+C:\Users\ludof\.cache\whisper\small.pt
+C:\BOULOT\TRAVAIL avec windsurf\OUTILS_13_creation_reels\whisper\models\ggml-base.bin
+C:\BOULOT\TRAVAIL avec windsurf\OUTILS_20_marketing\Podcast Video_Melanie\models\ggml-small.bin
+C:\Users\ludof\AppData\Roaming\vidbee\models\transcription\.downloads
